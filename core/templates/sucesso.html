@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Pedido Realizado - Padaria da Maria</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; margin-top: 50px; background: #f9f9f9; }
+        .box { background: white; padding: 30px; border-radius: 8px; display: inline-block; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        h1 { color: #5cb85c; }
+        a { color: #337ab7; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h1>🎉 Pedido Realizado com Sucesso!</h1>
+        <p>Obrigado, <strong>{{ pedido.cliente_nome }}</strong>!</p>
+        <p>O seu pedido <strong>#{{ pedido.id }}</strong> foi enviado para a nossa produção.</p>
+        <br>
+        <a href="{% url 'cardapio' %}">Fazer novo pedido</a>
+    </div>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Padaria da Maria - Faça seu Pedido</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; background: #f9f9f9; color: #333; }
+        h1, h2 { color: #d9534f; }
+        .produto-card { background: #fff; padding: 15px; margin-bottom: 10px; border-radius: 5px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); display: flex; justify-content: space-between; align-items: center; }
+        input[type="number"] { width: 60px; padding: 5px; }
+        input[type="text"], input[type="tel"] { width: 100%; padding: 8px; margin-top: 5px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 4px; }
+        button { background: #5cb85c; color: white; border: none; padding: 10px 20px; font-size: 16px; cursor: pointer; border-radius: 4px; }
+        button:hover { background: #4cae4c; }
+        form { background: #fff; padding: 20px; border-radius: 5px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <h1>🥖 Padaria da Maria</h1>
+    <p>Escolha seus produtos abaixo e faça seu pedido sem pegar filas!</p>
+
+    <form method="POST">
+        {% csrf_token %}
+        
+        <h2>1. Seus Dados</h2>
+        <label>Nome Completo:</label>
+        <input type="text" name="cliente_nome" required>
+
+        <label>Telefone / WhatsApp:</label>
+        <input type="tel" name="telefone" required>
+
+        <h2>2. Escolha os Produtos</h2>
+        {% for produto in produtos %}
+            <div class="produto-card">
+                <div>
+                    <strong>{{ produto.nome }}</strong><br>
+                    <small>{{ produto.descricao }}</small><br>
+                    <span>R$ {{ produto.preco }}</span>
+                </div>
+                <div>
+                    <input type="hidden" name="produto_id" value="{{ produto.id }}">
+                    <label>Qtd: </label>
+                    <input type="number" name="qtd_{{ produto.id }}" value="0" min="0">
+                </div>
+            </div>
+        {% empty %}
+            <p>Nenhum produto cadastrado no momento. Cadastre pelo painel administrativo!</p>
+        {% endfor %}
+
+        <br>
+        <button type="submit">Finalizar Pedido</button>
+    </form>
+</body>
+</html>
